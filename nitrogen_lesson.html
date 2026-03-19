@@ -1,0 +1,1112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nitrogen — KS3 Science Lesson</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d1117;
+    --card: #161b22;
+    --card2: #1c2333;
+    --border: #30363d;
+    --teal: #00e5c8;
+    --blue: #4da6ff;
+    --yellow: #ffd44d;
+    --pink: #ff6eb4;
+    --green: #56d364;
+    --red: #f85149;
+    --text: #e6edf3;
+    --muted: #8b949e;
+    --radius: 16px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Nunito', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Stars background */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      radial-gradient(1px 1px at 10% 15%, rgba(255,255,255,0.4) 0%, transparent 100%),
+      radial-gradient(1px 1px at 30% 60%, rgba(255,255,255,0.3) 0%, transparent 100%),
+      radial-gradient(1px 1px at 55% 25%, rgba(255,255,255,0.5) 0%, transparent 100%),
+      radial-gradient(1px 1px at 75% 80%, rgba(255,255,255,0.3) 0%, transparent 100%),
+      radial-gradient(1px 1px at 90% 40%, rgba(255,255,255,0.4) 0%, transparent 100%),
+      radial-gradient(1px 1px at 20% 90%, rgba(255,255,255,0.2) 0%, transparent 100%),
+      radial-gradient(1px 1px at 65% 55%, rgba(255,255,255,0.3) 0%, transparent 100%),
+      radial-gradient(1px 1px at 42% 10%, rgba(255,255,255,0.4) 0%, transparent 100%),
+      radial-gradient(1px 1px at 85% 70%, rgba(255,255,255,0.2) 0%, transparent 100%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ======= HEADER ======= */
+  header {
+    text-align: center;
+    padding: 48px 24px 24px;
+    position: relative;
+    z-index: 1;
+  }
+  .title-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 12px;
+  }
+  h1 {
+    font-size: clamp(2.4rem, 6vw, 4rem);
+    font-weight: 900;
+    background: linear-gradient(135deg, var(--teal), var(--blue));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1.1;
+    margin-bottom: 8px;
+  }
+  .subtitle {
+    color: var(--muted);
+    font-size: 1rem;
+    font-weight: 600;
+  }
+
+  /* ======= XP BAR ======= */
+  .xp-strip {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(13,17,23,0.9);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 24px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .xp-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 12px;
+    color: var(--yellow);
+    white-space: nowrap;
+  }
+  .xp-bar-outer {
+    flex: 1;
+    max-width: 300px;
+    height: 10px;
+    background: var(--border);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+  .xp-bar-inner {
+    height: 100%;
+    background: linear-gradient(90deg, var(--teal), var(--blue));
+    border-radius: 99px;
+    transition: width 0.6s cubic-bezier(0.34,1.56,0.64,1);
+    width: 0%;
+  }
+  .xp-score {
+    font-family: 'Space Mono', monospace;
+    font-size: 13px;
+    color: var(--teal);
+    white-space: nowrap;
+  }
+  .badge-row {
+    display: flex;
+    gap: 6px;
+  }
+  .badge {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: var(--border);
+    display: grid;
+    place-items: center;
+    font-size: 14px;
+    opacity: 0.3;
+    transition: opacity 0.4s, transform 0.4s;
+    cursor: default;
+  }
+  .badge.earned {
+    opacity: 1;
+    animation: popIn 0.5s cubic-bezier(0.34,1.56,0.64,1);
+  }
+  @keyframes popIn {
+    from { transform: scale(0); }
+    to { transform: scale(1); }
+  }
+
+  /* ======= NAV TABS ======= */
+  .nav-tabs {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    padding: 24px 24px 0;
+    flex-wrap: wrap;
+    position: relative;
+    z-index: 1;
+  }
+  .tab-btn {
+    padding: 10px 22px;
+    border-radius: 99px;
+    border: 2px solid var(--border);
+    background: transparent;
+    color: var(--muted);
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .tab-btn:hover { border-color: var(--teal); color: var(--teal); }
+  .tab-btn.active { background: var(--teal); border-color: var(--teal); color: #0d1117; }
+
+  /* ======= SECTIONS ======= */
+  .section {
+    display: none;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 32px 20px 60px;
+    position: relative;
+    z-index: 1;
+    animation: fadeUp 0.4s ease;
+  }
+  .section.active { display: block; }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .section-title {
+    font-size: 1.6rem;
+    font-weight: 900;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  /* ======= CARDS ======= */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px;
+    margin-bottom: 16px;
+  }
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+  .fact-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.2s, border-color 0.2s;
+    cursor: default;
+  }
+  .fact-card:hover { transform: translateY(-3px); border-color: var(--teal); }
+  .fact-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+  }
+  .fact-card.teal::before { background: var(--teal); }
+  .fact-card.blue::before { background: var(--blue); }
+  .fact-card.yellow::before { background: var(--yellow); }
+  .fact-card.pink::before { background: var(--pink); }
+  .fact-icon { font-size: 2rem; margin-bottom: 10px; }
+  .fact-card h3 { font-size: 0.85rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px; }
+  .fact-card p { font-size: 1rem; font-weight: 600; line-height: 1.5; }
+  .fact-card .big-num { font-size: 2.4rem; font-weight: 900; color: var(--teal); font-family: 'Space Mono', monospace; }
+
+  /* ======= MOLECULE ANIMATION ======= */
+  .molecule-wrap {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 24px 0;
+  }
+  .molecule {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    animation: floatMol 3s ease-in-out infinite;
+  }
+  @keyframes floatMol {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+  .atom {
+    width: 70px; height: 70px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-family: 'Space Mono', monospace;
+    font-weight: 700;
+    font-size: 1.3rem;
+    box-shadow: 0 0 30px currentColor;
+    position: relative;
+  }
+  .atom.n1 { background: radial-gradient(circle at 35% 35%, #00e5c8, #007a6e); color: var(--teal); }
+  .atom.n2 { background: radial-gradient(circle at 35% 35%, #4da6ff, #1a5faa); color: var(--blue); }
+  .atom span { color: white; }
+  .bond {
+    width: 40px; height: 12px;
+    background: linear-gradient(90deg, var(--teal), var(--blue));
+    border-radius: 6px;
+    box-shadow: 0 0 10px rgba(0,229,200,0.4);
+    position: relative;
+    margin: 0 -2px;
+  }
+  .bond::before, .bond::after {
+    content: '';
+    position: absolute;
+    left: 0; right: 0; height: 3px;
+    background: inherit;
+    border-radius: 3px;
+  }
+  .bond::before { top: 1px; }
+  .bond::after { bottom: 1px; }
+  .mol-label {
+    text-align: center;
+    font-family: 'Space Mono', monospace;
+    font-size: 1.2rem;
+    color: var(--muted);
+    margin-top: 8px;
+  }
+  .mol-label sub { font-size: 0.8em; }
+
+  /* ======= ATMOSPHERE BAR ======= */
+  .atmos-bar {
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    height: 48px;
+    margin: 16px 0;
+    font-weight: 700;
+    font-size: 0.9rem;
+  }
+  .atmos-seg {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: flex 1s ease;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+  }
+  .atmos-seg.nitrogen { flex: 78; background: linear-gradient(135deg, var(--teal), #007a6e); }
+  .atmos-seg.oxygen { flex: 21; background: linear-gradient(135deg, var(--blue), #1a5faa); }
+  .atmos-seg.other { flex: 1; background: var(--border); }
+  .atmos-seg span { font-size: 0.8rem; color: white; text-shadow: 0 1px 3px rgba(0,0,0,0.5); pointer-events: none; }
+  .atmos-legend { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 8px; }
+  .legend-item { display: flex; align-items: center; gap: 6px; font-size: 0.85rem; }
+  .legend-dot { width: 12px; height: 12px; border-radius: 3px; }
+
+  /* ======= NITROGEN CYCLE ======= */
+  .cycle-stages { display: flex; flex-direction: column; gap: 12px; }
+  .stage-card {
+    background: var(--card);
+    border: 2px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 22px;
+    cursor: pointer;
+    transition: all 0.25s;
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    position: relative;
+  }
+  .stage-card:hover { border-color: var(--teal); transform: translateX(4px); }
+  .stage-card.open { border-color: var(--teal); background: var(--card2); }
+  .stage-num {
+    width: 38px; height: 38px;
+    border-radius: 50%;
+    background: var(--border);
+    display: grid;
+    place-items: center;
+    font-family: 'Space Mono', monospace;
+    font-weight: 700;
+    font-size: 0.9rem;
+    flex-shrink: 0;
+    transition: background 0.25s;
+  }
+  .stage-card.open .stage-num { background: var(--teal); color: #0d1117; }
+  .stage-info { flex: 1; }
+  .stage-title { font-weight: 800; font-size: 1.05rem; margin-bottom: 0; }
+  .stage-detail {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease;
+    color: var(--muted);
+    font-size: 0.9rem;
+    line-height: 1.6;
+    margin-top: 0;
+  }
+  .stage-card.open .stage-detail { max-height: 200px; margin-top: 8px; }
+  .stage-emoji { font-size: 1.4rem; flex-shrink: 0; }
+  .stage-arrow { margin-left: auto; flex-shrink: 0; color: var(--muted); transition: transform 0.3s; }
+  .stage-card.open .stage-arrow { transform: rotate(90deg); color: var(--teal); }
+
+  /* ======= CYCLE DIAGRAM SVG ======= */
+  .cycle-diagram {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin-bottom: 24px;
+    text-align: center;
+    overflow: hidden;
+  }
+
+  /* ======= QUIZ ======= */
+  .quiz-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .quiz-progress-text {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+  .streak-badge {
+    background: var(--yellow);
+    color: #0d1117;
+    padding: 4px 12px;
+    border-radius: 99px;
+    font-weight: 800;
+    font-size: 0.8rem;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .streak-badge.show { opacity: 1; }
+  .question-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px;
+    margin-bottom: 20px;
+    animation: fadeUp 0.3s ease;
+  }
+  .question-text {
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+    line-height: 1.5;
+  }
+  .options-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  @media (max-width: 520px) { .options-grid { grid-template-columns: 1fr; } }
+  .option-btn {
+    padding: 14px 18px;
+    border-radius: 12px;
+    border: 2px solid var(--border);
+    background: var(--card2);
+    color: var(--text);
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    font-size: 0.95rem;
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.2s;
+    line-height: 1.4;
+  }
+  .option-btn:hover:not(:disabled) { border-color: var(--blue); background: rgba(77,166,255,0.1); }
+  .option-btn.correct { border-color: var(--green) !important; background: rgba(86,211,100,0.15) !important; color: var(--green); }
+  .option-btn.wrong { border-color: var(--red) !important; background: rgba(248,81,73,0.15) !important; color: var(--red); }
+  .option-btn:disabled { cursor: default; }
+  .feedback-box {
+    border-radius: 12px;
+    padding: 16px 20px;
+    font-weight: 700;
+    margin-top: 12px;
+    display: none;
+    animation: fadeUp 0.3s ease;
+  }
+  .feedback-box.correct { background: rgba(86,211,100,0.15); border: 2px solid var(--green); color: var(--green); }
+  .feedback-box.wrong { background: rgba(248,81,73,0.12); border: 2px solid var(--red); color: var(--red); }
+  .feedback-box.show { display: block; }
+  .next-btn {
+    margin-top: 16px;
+    padding: 12px 28px;
+    border-radius: 99px;
+    border: none;
+    background: linear-gradient(135deg, var(--teal), var(--blue));
+    color: #0d1117;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+    font-size: 1rem;
+    cursor: pointer;
+    display: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .next-btn:hover { transform: scale(1.05); box-shadow: 0 0 20px rgba(0,229,200,0.4); }
+  .next-btn.show { display: inline-block; }
+
+  /* ======= RESULTS ======= */
+  .results-screen {
+    text-align: center;
+    padding: 40px 20px;
+    display: none;
+    animation: fadeUp 0.5s ease;
+  }
+  .results-screen.show { display: block; }
+  .trophy { font-size: 5rem; margin-bottom: 16px; display: block; animation: floatMol 3s ease-in-out infinite; }
+  .results-title { font-size: 2rem; font-weight: 900; margin-bottom: 8px; }
+  .results-score { font-family: 'Space Mono', monospace; font-size: 3rem; font-weight: 700; color: var(--teal); margin: 16px 0; }
+  .results-msg { color: var(--muted); font-size: 1rem; margin-bottom: 28px; max-width: 400px; margin-left: auto; margin-right: auto; }
+  .restart-btn {
+    padding: 14px 32px;
+    border-radius: 99px;
+    border: none;
+    background: linear-gradient(135deg, var(--teal), var(--blue));
+    color: #0d1117;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: transform 0.2s;
+  }
+  .restart-btn:hover { transform: scale(1.05); }
+
+  /* ======= DRAG GAME ======= */
+  .drag-instructions {
+    color: var(--muted);
+    font-size: 0.9rem;
+    margin-bottom: 20px;
+    text-align: center;
+  }
+  .drag-items {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-bottom: 24px;
+    min-height: 60px;
+    padding: 12px;
+    border: 2px dashed var(--border);
+    border-radius: var(--radius);
+  }
+  .drag-chip {
+    padding: 8px 16px;
+    border-radius: 99px;
+    background: var(--card2);
+    border: 2px solid var(--blue);
+    color: var(--blue);
+    font-weight: 700;
+    font-size: 0.85rem;
+    cursor: grab;
+    transition: transform 0.15s, box-shadow 0.15s;
+    user-select: none;
+  }
+  .drag-chip:active { cursor: grabbing; }
+  .drag-chip:hover { transform: scale(1.05); box-shadow: 0 0 14px rgba(77,166,255,0.4); }
+  .drag-chip.placed { opacity: 0.4; pointer-events: none; }
+  .drop-zones {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .drop-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .drop-label {
+    flex: 1;
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--text);
+  }
+  .drop-zone {
+    width: 180px;
+    min-height: 42px;
+    border: 2px dashed var(--border);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    color: var(--muted);
+    transition: border-color 0.2s, background 0.2s;
+    padding: 6px 12px;
+    text-align: center;
+  }
+  .drop-zone.over { border-color: var(--teal); background: rgba(0,229,200,0.08); }
+  .drop-zone.correct-drop { border-color: var(--green); background: rgba(86,211,100,0.12); color: var(--green); font-weight: 700; }
+  .drop-zone.wrong-drop { border-color: var(--red); background: rgba(248,81,73,0.12); color: var(--red); }
+  .check-btn {
+    display: block;
+    margin: 20px auto 0;
+    padding: 12px 32px;
+    border-radius: 99px;
+    border: none;
+    background: linear-gradient(135deg, var(--teal), var(--blue));
+    color: #0d1117;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: transform 0.2s;
+  }
+  .check-btn:hover { transform: scale(1.05); }
+  .drag-result { text-align: center; font-weight: 700; font-size: 1rem; margin-top: 12px; min-height: 24px; }
+
+  /* ======= TOAST ======= */
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(80px);
+    background: var(--teal);
+    color: #0d1117;
+    padding: 12px 28px;
+    border-radius: 99px;
+    font-weight: 800;
+    font-size: 0.95rem;
+    z-index: 999;
+    transition: transform 0.4s cubic-bezier(0.34,1.56,0.64,1);
+    pointer-events: none;
+    white-space: nowrap;
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+
+  /* ======= CYCLE SVG ======= */
+  .cycle-svg-wrap {
+    width: 100%;
+    max-width: 520px;
+    margin: 0 auto;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <p class="title-label">KS3 Science • Chemistry</p>
+  <h1>Nitrogen</h1>
+  <p class="subtitle">Elements, the atmosphere & the nitrogen cycle</p>
+</header>
+
+<!-- XP BAR -->
+<div class="xp-strip">
+  <span class="xp-label">⚡ XP</span>
+  <div class="xp-bar-outer"><div class="xp-bar-inner" id="xpBar"></div></div>
+  <span class="xp-score" id="xpScore">0 / 200</span>
+  <div class="badge-row">
+    <div class="badge" id="b1" title="First Steps">🌱</div>
+    <div class="badge" id="b2" title="Cycle Expert">🔄</div>
+    <div class="badge" id="b3" title="Quiz Master">🏆</div>
+    <div class="badge" id="b4" title="Perfect Score">⭐</div>
+  </div>
+</div>
+
+<!-- NAV TABS -->
+<nav class="nav-tabs">
+  <button class="tab-btn active" onclick="showTab('facts')">🧪 What is Nitrogen?</button>
+  <button class="tab-btn" onclick="showTab('cycle')">🔄 Nitrogen Cycle</button>
+  <button class="tab-btn" onclick="showTab('quiz')">🎯 Quiz Challenge</button>
+  <button class="tab-btn" onclick="showTab('drag')">🎮 Drag & Drop</button>
+</nav>
+
+<!-- ============================= SECTION 1: FACTS ============================= -->
+<section class="section active" id="sec-facts">
+  <div class="section-title">🧪 What is Nitrogen?</div>
+
+  <div class="molecule-wrap">
+    <div>
+      <div class="molecule">
+        <div class="atom n1"><span>N</span></div>
+        <div class="bond"></div>
+        <div class="atom n2"><span>N</span></div>
+      </div>
+      <div class="mol-label">N<sub>2</sub> — Nitrogen molecule</div>
+    </div>
+  </div>
+
+  <div class="card-grid" style="margin-top:24px">
+    <div class="fact-card teal">
+      <div class="fact-icon">⚛️</div>
+      <h3>Type</h3>
+      <p>Nitrogen is an <strong>element</strong> — it has just one type of atom. Its chemical formula is <strong>N₂</strong> because it naturally exists as a pair of atoms bonded together.</p>
+    </div>
+    <div class="fact-card blue">
+      <div class="fact-icon">🌡️</div>
+      <h3>State at Room Temp</h3>
+      <p>Nitrogen has a very low boiling point of <strong>−196°C</strong>, so it is a <strong>gas</strong> at room temperature.</p>
+    </div>
+    <div class="fact-card yellow">
+      <div class="fact-icon">🌍</div>
+      <h3>In Our Atmosphere</h3>
+      <div class="big-num">78%</div>
+      <p>of the Earth's atmosphere is nitrogen. The next most common gas is oxygen at 21%.</p>
+    </div>
+    <div class="fact-card pink">
+      <div class="fact-icon">🥶</div>
+      <h3>Liquid Nitrogen</h3>
+      <p>Because it is so cold, liquid nitrogen is used to <strong>freeze food very quickly</strong>, keeping it fresher for longer.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3 style="font-size:1rem;font-weight:800;margin-bottom:12px;">🌍 Earth's Atmosphere</h3>
+    <div class="atmos-bar">
+      <div class="atmos-seg nitrogen" title="Nitrogen: 78%"><span>N₂ 78%</span></div>
+      <div class="atmos-seg oxygen" title="Oxygen: 21%"><span>O₂ 21%</span></div>
+      <div class="atmos-seg other" title="Other gases: 1%"></div>
+    </div>
+    <div class="atmos-legend">
+      <div class="legend-item"><div class="legend-dot" style="background:var(--teal)"></div>Nitrogen (78%)</div>
+      <div class="legend-item"><div class="legend-dot" style="background:var(--blue)"></div>Oxygen (21%)</div>
+      <div class="legend-item"><div class="legend-dot" style="background:var(--border)"></div>Other gases (1%)</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3 style="font-size:1rem;font-weight:800;margin-bottom:10px;">⚠️ Reactivity</h3>
+    <p style="line-height:1.7;color:var(--muted)">Nitrogen is <strong style="color:var(--text)">not very reactive</strong> at normal temperatures. However, at <strong style="color:var(--yellow)">very high temperatures</strong> (like inside a car engine), nitrogen can react with oxygen to form <strong style="color:var(--pink)">nitrogen oxides</strong>, which contribute to air pollution.</p>
+  </div>
+
+  <button class="check-btn" style="margin-top:8px" onclick="awardXP(30,'b1'); showToast('🌱 +30 XP — Facts unlocked!')">✅ Mark Section Complete (+30 XP)</button>
+</section>
+
+<!-- ============================= SECTION 2: CYCLE ============================= -->
+<section class="section" id="sec-cycle">
+  <div class="section-title">🔄 The Nitrogen Cycle</div>
+  <p style="color:var(--muted);margin-bottom:20px;line-height:1.6">Nitrogen from the air is needed to produce <strong style="color:var(--text)">proteins</strong>. It moves through the environment in a continuous cycle. Click each stage to learn more!</p>
+
+  <!-- Cycle diagram -->
+  <div class="cycle-diagram">
+    <div class="cycle-svg-wrap">
+      <svg viewBox="0 0 500 340" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto">
+        <defs>
+          <marker id="arrowhead" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+            <polygon points="0 0, 8 3, 0 6" fill="#00e5c8"/>
+          </marker>
+        </defs>
+        <!-- Arrows -->
+        <path d="M 250 30 Q 380 30 420 120" stroke="#00e5c8" stroke-width="2" fill="none" marker-end="url(#arrowhead)" opacity="0.6"/>
+        <path d="M 430 160 Q 450 220 380 270" stroke="#4da6ff" stroke-width="2" fill="none" marker-end="url(#arrowhead)" opacity="0.6"/>
+        <path d="M 340 295 Q 250 330 160 295" stroke="#ffd44d" stroke-width="2" fill="none" marker-end="url(#arrowhead)" opacity="0.6"/>
+        <path d="M 110 270 Q 50 220 70 160" stroke="#ff6eb4" stroke-width="2" fill="none" marker-end="url(#arrowhead)" opacity="0.6"/>
+        <path d="M 80 120 Q 120 30 220 30" stroke="#56d364" stroke-width="2" fill="none" marker-end="url(#arrowhead)" opacity="0.6"/>
+        <!-- Center -->
+        <circle cx="250" cy="170" r="52" fill="#161b22" stroke="#30363d" stroke-width="2"/>
+        <text x="250" y="163" text-anchor="middle" fill="#00e5c8" font-family="Nunito" font-weight="900" font-size="13">NITROGEN</text>
+        <text x="250" y="181" text-anchor="middle" fill="#8b949e" font-family="Nunito" font-size="11">CYCLE</text>
+        <!-- Nodes -->
+        <circle cx="250" cy="32" r="28" fill="#1c2333" stroke="#00e5c8" stroke-width="2"/>
+        <text x="250" y="27" text-anchor="middle" fill="#e6edf3" font-family="Nunito" font-weight="800" font-size="9.5">N₂</text>
+        <text x="250" y="40" text-anchor="middle" fill="#00e5c8" font-family="Nunito" font-weight="700" font-size="9">in AIR</text>
+
+        <circle cx="430" cy="140" r="28" fill="#1c2333" stroke="#4da6ff" stroke-width="2"/>
+        <text x="430" y="135" text-anchor="middle" fill="#e6edf3" font-family="Nunito" font-weight="800" font-size="9.5">Nitrogen-</text>
+        <text x="430" y="148" text-anchor="middle" fill="#4da6ff" font-family="Nunito" font-weight="700" font-size="9">fixation</text>
+
+        <circle cx="370" cy="295" r="28" fill="#1c2333" stroke="#ffd44d" stroke-width="2"/>
+        <text x="370" y="290" text-anchor="middle" fill="#e6edf3" font-family="Nunito" font-weight="800" font-size="9">Plant</text>
+        <text x="370" y="303" text-anchor="middle" fill="#ffd44d" font-family="Nunito" font-weight="700" font-size="9">Protein</text>
+
+        <circle cx="130" cy="295" r="28" fill="#1c2333" stroke="#ff6eb4" stroke-width="2"/>
+        <text x="130" y="290" text-anchor="middle" fill="#e6edf3" font-family="Nunito" font-weight="800" font-size="9">Decomp-</text>
+        <text x="130" y="303" text-anchor="middle" fill="#ff6eb4" font-family="Nunito" font-weight="700" font-size="9">osition</text>
+
+        <circle cx="70" cy="140" r="28" fill="#1c2333" stroke="#56d364" stroke-width="2"/>
+        <text x="70" y="135" text-anchor="middle" fill="#e6edf3" font-family="Nunito" font-weight="800" font-size="9.5">Denitrif-</text>
+        <text x="70" y="148" text-anchor="middle" fill="#56d364" font-family="Nunito" font-weight="700" font-size="9">ication</text>
+      </svg>
+    </div>
+  </div>
+
+  <div class="cycle-stages">
+    <div class="stage-card" onclick="toggleStage(this)">
+      <div class="stage-num">1</div>
+      <div class="stage-emoji">🌿</div>
+      <div class="stage-info">
+        <div class="stage-title">Nitrogen Fixation</div>
+        <div class="stage-detail">Legume plants (peas, beans, clover) contain <strong>nitrogen-fixing bacteria</strong> in their root nodules. These bacteria convert N₂ gas from the air into a usable form for plants to make proteins. Free-living bacteria in the soil do this too.</div>
+      </div>
+      <span class="stage-arrow">▶</span>
+    </div>
+    <div class="stage-card" onclick="toggleStage(this)">
+      <div class="stage-num">2</div>
+      <div class="stage-emoji">🍽️</div>
+      <div class="stage-info">
+        <div class="stage-title">Feeding</div>
+        <div class="stage-detail">Animals eat plants and consume their protein. They digest it using specific <strong>enzymes</strong> and absorb the free amino acids into their bodies.</div>
+      </div>
+      <span class="stage-arrow">▶</span>
+    </div>
+    <div class="stage-card" onclick="toggleStage(this)">
+      <div class="stage-num">3</div>
+      <div class="stage-emoji">💧</div>
+      <div class="stage-info">
+        <div class="stage-title">Nitrogenous Waste</div>
+        <div class="stage-detail">Animals cannot store excess protein. They break it down and <strong>excrete it</strong> as waste products (such as urea in urine), releasing nitrogen back into the environment.</div>
+      </div>
+      <span class="stage-arrow">▶</span>
+    </div>
+    <div class="stage-card" onclick="toggleStage(this)">
+      <div class="stage-num">4</div>
+      <div class="stage-emoji">🍄</div>
+      <div class="stage-info">
+        <div class="stage-title">Decomposition</div>
+        <div class="stage-detail">Decomposers — <strong>bacteria and fungi</strong> — break down dead animal and plant proteins, releasing nitrogen into the soil as <strong>ammonium</strong> (NH₄⁺).</div>
+      </div>
+      <span class="stage-arrow">▶</span>
+    </div>
+    <div class="stage-card" onclick="toggleStage(this)">
+      <div class="stage-num">5</div>
+      <div class="stage-emoji">🦠</div>
+      <div class="stage-info">
+        <div class="stage-title">Nitrification</div>
+        <div class="stage-detail"><strong>Nitrifying bacteria</strong> in the soil convert ammonium into <strong>nitrates</strong>. They gain energy from this process. This makes nitrogen available for plants to absorb.</div>
+      </div>
+      <span class="stage-arrow">▶</span>
+    </div>
+    <div class="stage-card" onclick="toggleStage(this)">
+      <div class="stage-num">6</div>
+      <div class="stage-emoji">🌱</div>
+      <div class="stage-info">
+        <div class="stage-title">Uptake of Nitrates</div>
+        <div class="stage-detail">Non-legume plants absorb <strong>nitrates</strong> from the soil through their roots and use them to produce their own proteins. This is how the cycle continues.</div>
+      </div>
+      <span class="stage-arrow">▶</span>
+    </div>
+    <div class="stage-card" onclick="toggleStage(this)">
+      <div class="stage-num">7</div>
+      <div class="stage-emoji">💨</div>
+      <div class="stage-info">
+        <div class="stage-title">Denitrification</div>
+        <div class="stage-detail"><strong>Denitrifying bacteria</strong> convert nitrates back into nitrogen gas (N₂), which is released back into the atmosphere — completing the cycle.</div>
+      </div>
+      <span class="stage-arrow">▶</span>
+    </div>
+  </div>
+
+  <button class="check-btn" style="margin-top:20px" onclick="awardXP(40,'b2'); showToast('🔄 +40 XP — Cycle mastered!')">✅ Mark Section Complete (+40 XP)</button>
+</section>
+
+<!-- ============================= SECTION 3: QUIZ ============================= -->
+<section class="section" id="sec-quiz">
+  <div class="section-title">🎯 Quiz Challenge</div>
+
+  <div id="quizActive">
+    <div class="quiz-header">
+      <span class="quiz-progress-text" id="qProgress">Question 1 of 10</span>
+      <div class="streak-badge" id="streakBadge">🔥 <span id="streakNum">0</span> streak!</div>
+    </div>
+
+    <div class="question-card" id="questionCard">
+      <div class="question-text" id="questionText"></div>
+      <div class="options-grid" id="optionsGrid"></div>
+      <div class="feedback-box" id="feedbackBox"></div>
+      <button class="next-btn" id="nextBtn" onclick="nextQuestion()">Next Question →</button>
+    </div>
+  </div>
+
+  <div class="results-screen" id="resultsScreen">
+    <span class="trophy" id="trophyIcon">🏆</span>
+    <div class="results-title" id="resultsTitle">Quiz Complete!</div>
+    <div class="results-score" id="resultsScore"></div>
+    <div class="results-msg" id="resultsMsg"></div>
+    <button class="restart-btn" onclick="restartQuiz()">🔁 Play Again</button>
+  </div>
+</section>
+
+<!-- ============================= SECTION 4: DRAG ============================= -->
+<section class="section" id="sec-drag">
+  <div class="section-title">🎮 Drag & Drop</div>
+  <p style="color:var(--muted);margin-bottom:6px;font-size:0.95rem;line-height:1.6">Match each organism or process to its role in the nitrogen cycle. Drag the labels to the correct boxes!</p>
+
+  <div class="card" style="margin-top:16px">
+    <p class="drag-instructions">Drag each term to its correct description ↓</p>
+    <div class="drag-items" id="dragItems"></div>
+    <div class="drop-zones" id="dropZones"></div>
+    <button class="check-btn" onclick="checkDrag()">Check Answers</button>
+    <div class="drag-result" id="dragResult"></div>
+  </div>
+</section>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ======= XP SYSTEM =======
+let totalXP = 0;
+const maxXP = 200;
+const earnedBadges = {};
+
+function awardXP(amount, badgeId) {
+  totalXP = Math.min(totalXP + amount, maxXP);
+  document.getElementById('xpScore').textContent = totalXP + ' / ' + maxXP;
+  document.getElementById('xpBar').style.width = (totalXP / maxXP * 100) + '%';
+  if (badgeId && !earnedBadges[badgeId]) {
+    earnedBadges[badgeId] = true;
+    const el = document.getElementById(badgeId);
+    if (el) { el.classList.add('earned'); }
+  }
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2800);
+}
+
+// ======= TABS =======
+function showTab(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('sec-' + id).classList.add('active');
+  event.currentTarget.classList.add('active');
+}
+
+// ======= CYCLE ACCORDIONS =======
+let openCount = 0;
+function toggleStage(card) {
+  const isOpen = card.classList.contains('open');
+  card.classList.toggle('open');
+  if (!isOpen) {
+    openCount++;
+    if (openCount === 1) awardXP(5, null);
+  }
+}
+
+// ======= QUIZ =======
+const questions = [
+  { q: "What percentage of Earth's atmosphere is made up of nitrogen?", opts: ["21%", "50%", "78%", "95%"], ans: 2, exp: "Nitrogen makes up about 78% of Earth's atmosphere. Oxygen is the next most common at 21%." },
+  { q: "What is the chemical formula for a nitrogen molecule?", opts: ["N", "N₂", "NO₂", "NH₃"], ans: 1, exp: "Nitrogen exists naturally as N₂ — two nitrogen atoms bonded together." },
+  { q: "At what temperature does nitrogen boil?", opts: ["0°C", "−100°C", "−196°C", "−273°C"], ans: 2, exp: "Nitrogen boils at −196°C, making liquid nitrogen extremely cold." },
+  { q: "Which type of plant contains nitrogen-fixing bacteria in their roots?", opts: ["Oak trees", "Grass", "Legumes (peas, beans)", "Cacti"], ans: 2, exp: "Legumes like peas, beans and clover have nitrogen-fixing bacteria in root nodules." },
+  { q: "What do nitrifying bacteria convert ammonium into?", opts: ["Nitrogen gas", "Nitrates", "Protein", "Ammonia"], ans: 1, exp: "Nitrifying bacteria convert ammonium (NH₄⁺) into nitrates, gaining energy in the process." },
+  { q: "What is denitrification?", opts: ["Bacteria converting nitrates back to N₂ gas", "Plants absorbing nitrates", "Animals eating protein", "Fungi breaking down dead matter"], ans: 0, exp: "Denitrifying bacteria convert nitrates back into nitrogen gas, completing the cycle." },
+  { q: "Why is liquid nitrogen useful for preserving food?", opts: ["It adds flavour", "It is very cold so freezes food quickly", "It kills bacteria with heat", "It contains lots of nutrients"], ans: 1, exp: "Liquid nitrogen is −196°C, so it freezes food very quickly, keeping it fresh for longer." },
+  { q: "What do decomposers release into the soil after breaking down proteins?", opts: ["Nitrates", "Oxygen", "Ammonium", "Carbon dioxide"], ans: 2, exp: "Decomposers (bacteria and fungi) release nitrogen into the soil as ammonium." },
+  { q: "Why can't animals store excess protein?", opts: ["They don't eat enough", "They cannot — they break it down and excrete it as waste", "Protein turns into fat", "Their stomachs dissolve it"], ans: 1, exp: "Animals cannot store excess protein, so they break it down and excrete the waste products." },
+  { q: "What can nitrogen react with at very high temperatures, such as in car engines?", opts: ["Water", "Carbon dioxide", "Oxygen", "Hydrogen"], ans: 2, exp: "At high temperatures, nitrogen reacts with oxygen to form nitrogen oxides, contributing to pollution." }
+];
+
+let currentQ = 0;
+let score = 0;
+let streak = 0;
+let answered = false;
+
+function loadQuestion() {
+  const q = questions[currentQ];
+  document.getElementById('qProgress').textContent = `Question ${currentQ+1} of ${questions.length}`;
+  document.getElementById('questionText').textContent = q.q;
+  const grid = document.getElementById('optionsGrid');
+  grid.innerHTML = '';
+  q.opts.forEach((opt, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'option-btn';
+    btn.textContent = opt;
+    btn.onclick = () => selectAnswer(i, btn);
+    grid.appendChild(btn);
+  });
+  document.getElementById('feedbackBox').className = 'feedback-box';
+  document.getElementById('feedbackBox').textContent = '';
+  document.getElementById('nextBtn').className = 'next-btn';
+  answered = false;
+}
+
+function selectAnswer(i, btn) {
+  if (answered) return;
+  answered = true;
+  const q = questions[currentQ];
+  const allBtns = document.querySelectorAll('.option-btn');
+  allBtns.forEach(b => b.disabled = true);
+  const fb = document.getElementById('feedbackBox');
+
+  if (i === q.ans) {
+    btn.classList.add('correct');
+    score++;
+    streak++;
+    fb.className = 'feedback-box correct show';
+    fb.textContent = '✅ Correct! ' + q.exp;
+    awardXP(10, null);
+    const sb = document.getElementById('streakBadge');
+    document.getElementById('streakNum').textContent = streak;
+    if (streak >= 3) sb.classList.add('show');
+    if (streak >= 3) showToast('🔥 ' + streak + ' streak! +bonus XP'); 
+  } else {
+    btn.classList.add('wrong');
+    allBtns[q.ans].classList.add('correct');
+    streak = 0;
+    document.getElementById('streakBadge').classList.remove('show');
+    fb.className = 'feedback-box wrong show';
+    fb.textContent = '❌ Not quite. ' + q.exp;
+  }
+  document.getElementById('nextBtn').className = 'next-btn show';
+}
+
+function nextQuestion() {
+  currentQ++;
+  if (currentQ >= questions.length) {
+    showResults();
+  } else {
+    loadQuestion();
+  }
+}
+
+function showResults() {
+  document.getElementById('quizActive').style.display = 'none';
+  const rs = document.getElementById('resultsScreen');
+  rs.classList.add('show');
+  const pct = Math.round(score / questions.length * 100);
+  document.getElementById('resultsScore').textContent = score + ' / ' + questions.length;
+
+  let trophy = '🏆', title = '', msg = '';
+  if (pct === 100) { trophy='⭐'; title='Perfect Score!'; msg='Outstanding! You know everything about nitrogen. True science genius!'; awardXP(50,'b4'); awardXP(30,'b3'); }
+  else if (pct >= 70) { trophy='🥇'; title='Great Job!'; msg='You know your nitrogen well! Review any questions you missed to get a perfect score.'; awardXP(30,'b3'); }
+  else if (pct >= 50) { trophy='🥈'; title='Good Effort!'; msg='You\'re getting there! Go back and re-read the sections, then try again.'; awardXP(15, null); }
+  else { trophy='📚'; title='Keep Practising!'; msg='Have another look at the facts and nitrogen cycle, then give it another go!'; awardXP(5, null); }
+
+  document.getElementById('trophyIcon').textContent = trophy;
+  document.getElementById('resultsTitle').textContent = title;
+  document.getElementById('resultsMsg').textContent = msg;
+  showToast(trophy + ' Quiz done! ' + score + '/' + questions.length);
+}
+
+function restartQuiz() {
+  currentQ = 0; score = 0; streak = 0;
+  document.getElementById('quizActive').style.display = 'block';
+  document.getElementById('resultsScreen').classList.remove('show');
+  document.getElementById('streakBadge').classList.remove('show');
+  loadQuestion();
+}
+
+// ======= DRAG & DROP =======
+const dragData = [
+  { term: "Nitrogen-fixing bacteria", desc: "Convert N₂ gas from air into a usable form for plants" },
+  { term: "Nitrifying bacteria", desc: "Convert ammonium into nitrates in the soil" },
+  { term: "Denitrifying bacteria", desc: "Convert nitrates back into nitrogen gas" },
+  { term: "Decomposers", desc: "Break down dead organisms and release ammonium" },
+  { term: "Legume plants", desc: "Host nitrogen-fixing bacteria in their root nodules" },
+  { term: "Non-legume plants", desc: "Absorb nitrates from the soil to make protein" },
+];
+
+let draggedTerm = null;
+let dropAnswers = {};
+
+function initDrag() {
+  const itemsEl = document.getElementById('dragItems');
+  const zonesEl = document.getElementById('dropZones');
+  itemsEl.innerHTML = '';
+  zonesEl.innerHTML = '';
+  dropAnswers = {};
+  // Shuffle
+  const shuffled = [...dragData].sort(() => Math.random() - 0.5);
+  shuffled.forEach(item => {
+    const chip = document.createElement('div');
+    chip.className = 'drag-chip';
+    chip.textContent = item.term;
+    chip.draggable = true;
+    chip.dataset.term = item.term;
+    chip.addEventListener('dragstart', e => {
+      draggedTerm = item.term;
+      e.dataTransfer.effectAllowed = 'move';
+    });
+    itemsEl.appendChild(chip);
+  });
+
+  dragData.forEach(item => {
+    const row = document.createElement('div');
+    row.className = 'drop-row';
+    const label = document.createElement('div');
+    label.className = 'drop-label';
+    label.textContent = item.desc;
+    const zone = document.createElement('div');
+    zone.className = 'drop-zone';
+    zone.textContent = 'Drop here…';
+    zone.dataset.correct = item.term;
+    zone.addEventListener('dragover', e => { e.preventDefault(); zone.classList.add('over'); });
+    zone.addEventListener('dragleave', () => zone.classList.remove('over'));
+    zone.addEventListener('drop', e => {
+      e.preventDefault();
+      zone.classList.remove('over');
+      if (draggedTerm) {
+        // Remove from previous zone
+        document.querySelectorAll('.drop-zone').forEach(z => {
+          if (z.dataset.placed === draggedTerm) {
+            z.textContent = 'Drop here…'; z.dataset.placed = ''; z.className = 'drop-zone';
+          }
+        });
+        zone.textContent = draggedTerm;
+        zone.dataset.placed = draggedTerm;
+        zone.className = 'drop-zone';
+        // Mark chip as placed
+        document.querySelectorAll('.drag-chip').forEach(c => {
+          if (c.dataset.term === draggedTerm) c.classList.add('placed');
+        });
+        draggedTerm = null;
+      }
+    });
+    row.appendChild(label);
+    row.appendChild(zone);
+    zonesEl.appendChild(row);
+  });
+}
+
+function checkDrag() {
+  let correct = 0;
+  document.querySelectorAll('.drop-zone').forEach(zone => {
+    const placed = zone.dataset.placed;
+    if (!placed) return;
+    if (placed === zone.dataset.correct) {
+      zone.className = 'drop-zone correct-drop';
+      correct++;
+    } else {
+      zone.className = 'drop-zone wrong-drop';
+    }
+  });
+  const total = dragData.length;
+  const res = document.getElementById('dragResult');
+  if (correct === total) {
+    res.style.color = 'var(--green)';
+    res.textContent = '🎉 Perfect! All ' + total + ' correct!';
+    awardXP(40, null);
+    showToast('🎉 Drag & Drop complete! +40 XP');
+  } else {
+    res.style.color = 'var(--yellow)';
+    res.textContent = correct + ' / ' + total + ' correct. Keep trying!';
+  }
+}
+
+// ======= INIT =======
+loadQuestion();
+initDrag();
+</script>
+</body>
+</html>
